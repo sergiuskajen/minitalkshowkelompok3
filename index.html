@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar: From Campus Committee to Professional Leadership</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2a0fd0; --deep:#1a07a3; --night:#12066f; --gold:#ffb81c;
+  --white:#fff; --ink:#1b1340; --mute:#6a6490; --line:#d9d5f2; --err:#c2261b;
+  --font:'Inter Tight','Helvetica Neue',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--white);background:linear-gradient(180deg,var(--blue) 0%,var(--deep) 55%,var(--night) 100%);min-height:100vh;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 56px}
+.top{font-size:14px;font-weight:500;opacity:.9}
+.hero{position:relative;overflow:hidden;margin-top:28px;border-radius:20px;background:#3a22e6;padding:48px 40px 40px;box-shadow:0 20px 50px rgba(8,0,70,.45)}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:340px;height:340px;background:radial-gradient(circle,rgba(255,255,255,.55) 1.6px,transparent 2px) 0 0/10px 10px;-webkit-mask:linear-gradient(225deg,#000 25%,transparent 70%);mask:linear-gradient(225deg,#000 25%,transparent 70%);pointer-events:none}
+h1{position:relative;z-index:1;font-weight:800;font-size:clamp(40px,7.4vw,84px);line-height:.98;letter-spacing:-.035em;max-width:11ch}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{position:relative;z-index:1;margin-top:22px;max-width:30ch;font-weight:600;font-size:clamp(15px,2vw,19px);line-height:1.3}
+.speaker{position:relative;z-index:1;margin-top:34px;font-size:15px}
+.speaker b{display:block;font-size:17px;font-weight:800;letter-spacing:.01em}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:8px 32px;margin-top:-34px;position:relative;z-index:2;margin-inline:20px;background:var(--white);color:var(--ink);border-radius:18px;padding:22px 28px;box-shadow:0 14px 40px rgba(8,0,70,.4)}
+.info b{display:block;font-size:clamp(19px,3vw,26px);font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.info span{font-size:14px;color:var(--mute)}
+.formwrap{margin-top:48px;display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:start}
+.formwrap h2{font-size:clamp(30px,4.4vw,48px);font-weight:800;letter-spacing:-.03em;line-height:1.02}
+.formwrap h2 em{font-style:normal;color:var(--gold)}
+.formwrap p{margin-top:14px;opacity:.85;max-width:34ch}
+form,.done{background:var(--white);color:var(--ink);border-radius:20px;padding:30px;box-shadow:0 14px 40px rgba(8,0,70,.4)}
+.f{margin-bottom:18px}
+label,legend{display:block;font-weight:600;font-size:15px;margin-bottom:7px;padding:0}
+input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#faf9ff;transition:border-color .15s,box-shadow .15s}
+input[type=text]:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(42,15,208,.15)}
+input.bad{border-color:var(--err)}
+fieldset{border:0;padding:0;margin:0 0 18px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg input{position:absolute;opacity:0}
+.seg label{margin:0;text-align:center;padding:13px 10px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600;background:#faf9ff;transition:background .15s,color .15s,border-color .15s}
+.seg input:checked+label{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.seg input:focus-visible+label{box-shadow:0 0 0 4px rgba(42,15,208,.25)}
+.grp{display:none}
+.grp.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.msg{font-size:13px;color:var(--err);margin-top:5px;min-height:0}
+button{width:100%;font:inherit;font-weight:800;font-size:17px;color:#2a1a00;background:var(--gold);border:0;border-radius:12px;padding:15px;cursor:pointer;transition:transform .12s,filter .12s}
+button:hover{filter:brightness(1.06)}button:active{transform:scale(.985)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button:disabled{opacity:.6;cursor:wait}
+.err{color:var(--err);font-size:14px;margin-top:12px;text-align:center}
+.done{display:none;text-align:left}
+.done.on{display:block;animation:in .35s ease}
+.done h3{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.done p{margin-top:10px;color:var(--mute)}
+.done .tag{display:inline-block;margin-top:16px;background:var(--gold);color:#2a1a00;font-weight:800;padding:8px 14px;border-radius:999px;font-size:14px}
+footer{margin-top:40px;font-size:13px;opacity:.65}
+#img-narsum {
+  width: 60%;
+  top: 0;
+  z-index: 1;
+}
+@media(max-width:560px){
+  .hero{padding:34px 22px 30px}
+  .info{grid-template-columns:1fr;margin-inline:12px;margin-top:-24px}
+  .formwrap{grid-template-columns:1fr;gap:24px}
+  form,.done{padding:22px}
+  #img-narsum{
+    width: 60%;
+    top: 120px;
+    z-index: 1;
+  }
+  .title {
+    font-size: clamp(36px, 7.4vw, 84px);
+  }
+  .sub {
+    width: 50%;
+    font-size: small;
+  }
+  .speaker {
+    z-index: 2;
+  }
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">Campus to Career Series</div>
+
+  <header class="hero">
+    <h1 class="title">From <em>Campus Committee</em> to Professional Leadership</h1>
+    <p class="sub">Transforming Organizational Experiences into Career Success</p>
+    <p class="speaker"><b>MANDY EDELWEIS</b>Business Professional</p>
+    <img src="MANDY EDELWEIS.png" id="img-narsum" alt="narsum" style="position: absolute; right: 0;">
+  </header>
+
+  <section class="info" aria-label="Waktu dan tempat">
+    <div><b>8 Desember 2026</b><span>15.00 – 16.00 WIB</span></div>
+    <div><b>Collabo Space (D7)</b><span>Universitas Multimedia Nusantara</span></div>
+  </section>
+
+  <main class="formwrap" id="daftar">
+    <div>
+      <h2>Amankan <em>kursimu</em> sekarang</h2>
+      <p>Isi data di samping untuk mendaftar. Terbuka untuk mahasiswa UMN dan peserta dari luar UMN.</p>
+    </div>
+
+    <div>
+      <form id="form" novalidate>
+        <div class="f">
+          <label for="nama">Nama lengkap</label>
+          <input type="text" id="nama" name="nama" autocomplete="name" required>
+          <div class="msg" data-for="nama"></div>
+        </div>
+
+        <fieldset>
+          <legend>Kamu berasal dari</legend>
+          <div class="seg">
+            <div><input type="radio" id="int" name="status" value="Internal UMN"><label for="int">Internal UMN</label></div>
+            <div><input type="radio" id="ext" name="status" value="Eksternal UMN"><label for="ext">Eksternal UMN</label></div>
+          </div>
+          <div class="msg" data-for="status"></div>
+        </fieldset>
+
+        <div class="grp" id="g-int">
+          <div class="f">
+            <label for="nim">NIM</label>
+            <input type="text" id="nim" name="nim" inputmode="numeric">
+            <div class="msg" data-for="nim"></div>
+          </div>
+          <div class="f">
+            <label for="jurusan">Jurusan</label>
+            <input type="text" id="jurusan" name="jurusan">
+            <div class="msg" data-for="jurusan"></div>
+          </div>
+        </div>
+
+        <div class="grp" id="g-ext">
+          <div class="f">
+            <label for="instansi">Asal instansi</label>
+            <input type="text" id="instansi" name="instansi">
+            <div class="msg" data-for="instansi"></div>
+          </div>
+        </div>
+
+        <button type="submit" id="btn">Daftar sekarang</button>
+        <div class="err" id="err" role="alert"></div>
+      </form>
+
+      <div class="done" id="done" role="status" tabindex="-1">
+        <h3>Pendaftaranmu sudah masuk.</h3>
+        <p>Sampai jumpa di Collabo Space (D7), 8 Desember 2026 pukul 15.00 WIB.</p>
+        <span class="tag">Terdaftar</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>© 2026 Mini Talkshow for Education · Universitas Multimedia Nusantara</footer>
+</div>
+
+<script>
+// 1) Tempel URL Web App Google Apps Script di sini (lihat panduan setup).
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwo9ptarHs_KNqEGGPBGck54YVo-jei47NyJWaECJWJYRraETC2zTVEPsziJ8YyYA39/exec";
+
+const $ = id => document.getElementById(id);
+const form = $('form'), gInt = $('g-int'), gExt = $('g-ext');
+
+form.addEventListener('change', e => {
+  if (e.target.name !== 'status') return;
+  const internal = e.target.value === 'Internal UMN';
+  gInt.classList.toggle('on', internal);
+  gExt.classList.toggle('on', !internal);
+});
+
+function setErr(name, text){
+  const m = document.querySelector('[data-for="' + name + '"]');
+  if (m) m.textContent = text || '';
+  const i = $(name); if (i) i.classList.toggle('bad', !!text);
+}
+
+function validate(){
+  const v = n => (form.elements[n].value || '').trim();
+  const status = form.elements.status.value;
+  let ok = true;
+  ['nama','status','nim','jurusan','instansi'].forEach(n => setErr(n, ''));
+  if (!v('nama')) { setErr('nama','Nama wajib diisi.'); ok = false; }
+  if (!status) { setErr('status','Pilih salah satu.'); ok = false; }
+  if (status === 'Internal UMN') {
+    if (!/^\d{5,}$/.test(v('nim'))) { setErr('nim','Isi NIM dengan angka.'); ok = false; }
+    if (!v('jurusan')) { setErr('jurusan','Jurusan wajib diisi.'); ok = false; }
+  }
+  if (status === 'Eksternal UMN' && !v('instansi')) { setErr('instansi','Asal instansi wajib diisi.'); ok = false; }
+  return ok;
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  $('err').textContent = '';
+  if (!validate()) return;
+  const status = form.elements.status.value, internal = status === 'Internal UMN';
+  const data = new URLSearchParams({
+    nama: form.elements.nama.value.trim(),
+    status,
+    nim: internal ? form.elements.nim.value.trim() : '',
+    jurusan: internal ? form.elements.jurusan.value.trim() : '',
+    instansi: internal ? '' : form.elements.instansi.value.trim()
+  });
+  const btn = $('btn');
+  btn.disabled = true; btn.textContent = 'Mengirim…';
+  try {
+    if (SCRIPT_URL.startsWith('PASTE_')) throw new Error('SCRIPT_URL belum diisi');
+    await fetch(SCRIPT_URL, { method:'POST', mode:'no-cors', body:data });
+    form.style.display = 'none';
+    $('done').classList.add('on'); $('done').focus();
+  } catch (err) {
+    $('err').textContent = 'Pendaftaran belum terkirim. Periksa koneksi lalu coba lagi.';
+    btn.disabled = false; btn.textContent = 'Daftar sekarang';
+  }
+});
+</script>
+</body>
+</html>
